@@ -161,7 +161,7 @@ GET /analytics/{shortCode}
 ```
 ## Test API
 ```
-curl -X POST http://localhost:3000/shorten \
+curl -X POST http://localhost:3000/urls \
 -H "Content-Type: application/json" \
 -d '{
   "longUrl": "https://google.com"

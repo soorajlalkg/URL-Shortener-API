@@ -3,3 +3,4 @@ coverage
 node_modules/
 env.json
 .aws-sam
+localstack-data
