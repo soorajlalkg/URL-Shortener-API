@@ -8,27 +8,36 @@ import { createShortUrl } from '../services/url.service';
 export const handler = async (
   event: APIGatewayProxyEvent
 ): Promise<APIGatewayProxyResult> => {
+  try {
+    const body = JSON.parse(event.body || '{}');
 
-  const body = JSON.parse(
-    event.body || '{}'
-  );
+    if (!body.longUrl) {
+      return {
+        statusCode: 400,
+        body: JSON.stringify({
+          message: 'longUrl is required'
+        })
+      };
+    }
 
-  if (!body.longUrl) {
+    const shortCode = await createShortUrl(
+      body.longUrl
+    );
+
     return {
-      statusCode: 400,
+      statusCode: 201,
       body: JSON.stringify({
-        message: 'longUrl is required'
+        shortCode
+      })
+    };
+  } catch (error) {
+    console.error('Create short URL failed', error);
+
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        message: 'Internal server error'
       })
     };
   }
-
-  const shortCode =
-    await createShortUrl(body.longUrl);
-
-  return {
-    statusCode: 201,
-    body: JSON.stringify({
-      shortCode
-    })
-  };
 };

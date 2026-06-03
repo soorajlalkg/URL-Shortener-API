@@ -6,12 +6,12 @@ A serverless URL shortener built using AWS SAM, TypeScript, DynamoDB, and S3 wit
 
 ## Features
 
-- Create short URLs
-- Redirect to original URLs
-- Track click analytics
+- [x] Create short URLs
+- [x] Redirect to original URLs
+- [x] Track click analytics
 - Store QR codes in S3
-- Fully local development (LocalStack)
-- Infrastructure as Code (AWS SAM)
+- [x] Fully local development (LocalStack)
+- [x] Infrastructure as Code (AWS SAM)
 
 ---
 
@@ -142,7 +142,7 @@ http://localhost:3000
 ## API Endpoints
 Create Short URL
 ```
-POST /shorten
+POST /urls
 ```
 Request:
 ```
@@ -167,6 +167,15 @@ curl -X POST http://localhost:3000/urls \
   "longUrl": "https://google.com"
 }'
 ```
+
+```
+curl -X GET http://localhost:3000/<samplecode>
+```
+
+```
+curl -X GET http://localhost:3000/analytics/<samplecode>
+```
+
 ## Deploy to AWS
 ```
 sam deploy
