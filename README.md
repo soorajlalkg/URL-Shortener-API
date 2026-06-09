@@ -21,7 +21,6 @@ A serverless URL shortener built using AWS SAM, TypeScript, DynamoDB, and S3 wit
 - AWS API Gateway
 - DynamoDB
 - S3
-- SQS
 - AWS SAM CLI
 - TypeScript
 - Docker (LocalStack)
